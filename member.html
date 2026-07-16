@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会員ページ — CANDLEISM</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="member">
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html">CANDLEISM<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="index.html#pricing" class="hide-s">料金</a>
+      <a href="index.html">トップへ</a>
+    </div>
+  </div>
+</nav>
+
+<div class="mem-shell">
+  <aside class="rail" id="rail" aria-label="カテゴリ"></aside>
+  <main class="main">
+    <div class="main-head" id="mainHead"></div>
+    <p class="main-sub" id="mainSub"></p>
+    <input class="search" id="search" type="search" placeholder="講義を検索" aria-label="講義を検索">
+    <div class="cards" id="cards"></div>
+  </main>
+</div>
+
+<!-- リーダー -->
+<div class="reader-back" id="readerBack"></div>
+<section class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+  <div class="reader-head">
+    <h2 id="readerTitle"></h2>
+    <button class="reader-close" id="readerClose" aria-label="閉じる">&times;</button>
+  </div>
+  <div class="reader-body" id="readerBody"></div>
+</section>
+
+<script src="assets/content.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>投稿ジェネレータ — CANDLEISM</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="admin">
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html">CANDLEISM<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="member.html">会員ページ</a>
+      <a href="index.html">トップへ</a>
+    </div>
+  </div>
+</nav>
+
+<div class="admin-wrap">
+  <p class="eyebrow">CONTENT GENERATOR</p>
+  <h1 class="h-section" style="font-size:26px">投稿ジェネレータ</h1>
+  <div class="admin-note">
+    このページは投稿用のコードを作るだけです。サイトには何も保存されません。<br>
+    生成したコードを <span class="mono">assets/content.js</span> の <span class="mono">ITEMS</span> 配列、
+    「新規コンテンツはこの行の下に貼り付け」の下に貼って、サイトを更新（push）すれば公開されます。
+  </div>
+
+  <div class="f-row">
+    <label for="aCat">カテゴリ</label>
+    <select id="aCat"></select>
+  </div>
+
+  <div class="f-row">
+    <label for="aTitle">タイトル</label>
+    <input type="text" id="aTitle" placeholder="例：第1講義　レジサポ">
+  </div>
+
+  <div class="f-grid">
+    <div class="f-row">
+      <label>形式</label>
+      <div class="seg" id="segType">
+        <button type="button" class="on" data-v="video">動画</button>
+        <button type="button" data-v="text">テキスト</button>
+      </div>
+    </div>
+    <div class="f-row">
+      <label>公開状態</label>
+      <div class="seg" id="segStatus">
+        <button type="button" class="on" data-v="published">公開</button>
+        <button type="button" data-v="draft">準備中</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="f-row">
+    <label>ティア</label>
+    <div class="seg" id="segTier">
+      <button type="button" data-v="free">FREE</button>
+      <button type="button" class="on" data-v="member">MEMBER</button>
+      <button type="button" data-v="vip">VIP</button>
+    </div>
+  </div>
+
+  <div class="f-row" id="rowYt">
+    <label for="aYt">YouTube URL（限定公開の動画URLをそのまま貼る）</label>
+    <input type="text" id="aYt" placeholder="https://youtu.be/XXXXXXXXXXX">
+  </div>
+
+  <div class="f-row" id="rowBody" style="display:none">
+    <label for="aBody">本文（## で見出し、- で箇条書き）</label>
+    <textarea id="aBody" placeholder="結論から書きます。&#10;&#10;## 見出し&#10;&#10;- 箇条書き"></textarea>
+  </div>
+
+  <div class="f-row">
+    <label for="aDate">日付</label>
+    <input type="date" id="aDate">
+  </div>
+
+  <button class="btn" id="aGen" type="button">コードを生成する</button>
+
+  <div class="out" id="aOut">ここに生成結果が出ます。</div>
+  <div class="out-actions">
+    <button class="btn ghost small" id="aCopy" type="button">コードをコピー</button>
+    <span class="copied" id="aCopied"></span>
+  </div>
+</div>
+
+<script src="assets/content.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
