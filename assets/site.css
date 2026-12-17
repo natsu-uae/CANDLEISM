@@ -1,5 +1,5 @@
 /* =====================================================================
-   CANDLEISM site.css v1.0
+   CANDLEISM site.css v1.1
    Brand-fixed: ink #1A1A1A / purple #7B5EA7 / no emoji / declarative
    Signature: monochrome candlestick glyphs (hollow=陽線 / filled=陰線)
    Secondary light: candle-flame gold #C9A468 (restrained)
@@ -20,9 +20,16 @@
   --text:#EAE8EE;
   --dim:#928D9B;
   --faint:#5F5A69;
-  --serif-latin:'Fraunces',serif;
-  --serif-jp:'Noto Serif JP',serif;
-  --sans:'Noto Sans JP',sans-serif;
+  --serif-latin:'Cormorant Garamond','Shippori Mincho B1',serif;
+  --display-latin:'Cinzel','Cormorant Garamond',serif;
+  --serif-jp:'Shippori Mincho B1','Noto Serif JP',serif;
+  --sans:'Zen Kaku Gothic New','Noto Sans JP',sans-serif;
+  /* motion tokens: 短く・意味のある動きだけ */
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-spring:cubic-bezier(.34,1.45,.64,1);
+  --t-fast:.16s;
+  --t-mid:.42s;
+  --t-slow:.9s;
   --mono:'JetBrains Mono',monospace;
   --rail:272px;
   --maxw:1080px;
@@ -65,12 +72,12 @@ img,svg{display:block;max-width:100%}
   text-transform:uppercase;color:var(--purple-bright);
 }
 .h-display{
-  font-family:var(--serif-jp);font-weight:900;
-  font-size:clamp(30px,5.2vw,54px);line-height:1.42;letter-spacing:.04em;margin:0;
+  font-family:var(--serif-jp);font-weight:800;
+  font-size:clamp(32px,5.4vw,60px);line-height:1.38;letter-spacing:.05em;margin:0;
 }
 .h-latin{
-  font-family:var(--serif-latin);font-weight:600;font-style:italic;
-  color:var(--flame);letter-spacing:.06em;
+  font-family:var(--serif-latin);font-weight:500;font-style:italic;
+  color:var(--flame);letter-spacing:.08em;font-size:21px;margin:18px 0 0;
 }
 .h-section{
   font-family:var(--serif-jp);font-weight:700;
@@ -99,8 +106,8 @@ img,svg{display:block;max-width:100%}
   display:flex;align-items:center;gap:26px;
 }
 .brand{
-  font-family:var(--serif-latin);font-weight:900;font-size:19px;
-  letter-spacing:.18em;
+  font-family:var(--display-latin);font-weight:700;font-size:18px;
+  letter-spacing:.22em;
 }
 .brand .dot{color:var(--purple-bright)}
 .nav-links{display:flex;gap:22px;margin-left:auto;align-items:center}
@@ -142,10 +149,7 @@ img,svg{display:block;max-width:100%}
 /* =====================================================================
    LANDING PAGE
    ===================================================================== */
-.hero{padding:96px 0 70px;text-align:center}
-.hero .lead{margin-left:auto;margin-right:auto}
 .hero-cta{display:flex;gap:14px;justify-content:center;margin-top:34px;flex-wrap:wrap}
-.hero-chart{margin:56px auto 0;max-width:820px;color:var(--line-2)}
 
 .formula-band{
   border-top:1px solid var(--line);border-bottom:1px solid var(--line);
@@ -196,7 +200,7 @@ img,svg{display:block;max-width:100%}
 /* stages */
 .stages{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:34px}
 .stage{background:var(--ink-deep);padding:26px 22px}
-.stage .no{font-family:var(--serif-latin);font-style:italic;color:var(--purple-bright);font-size:22px}
+.stage .no{font-family:var(--display-latin);color:var(--purple-bright);font-size:22px;letter-spacing:.1em}
 .stage h4{font-family:var(--mono);font-size:11px;letter-spacing:.18em;margin:10px 0 8px;color:var(--text);font-weight:500}
 .stage p{font-size:13px;color:var(--dim);margin:0;line-height:1.9}
 
@@ -210,7 +214,7 @@ img,svg{display:block;max-width:100%}
 .plan .tag{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--dim)}
 .plan.vip .tag{color:var(--purple-bright)}
 .plan h3{font-family:var(--serif-jp);font-size:20px;margin:12px 0 4px;letter-spacing:.05em}
-.plan .price{font-family:var(--mono);font-size:30px;margin:14px 0 4px}
+.plan .price{font-family:var(--serif-latin);font-weight:600;font-size:40px;margin:14px 0 4px;letter-spacing:.02em;font-variant-numeric:lining-nums}
 .plan .per{font-size:12px;color:var(--faint);font-family:var(--mono)}
 .plan ul{list-style:none;margin:22px 0 28px;padding:0;flex:1}
 .plan li{
@@ -416,7 +420,6 @@ button.card:disabled{cursor:default}
 @media (max-width:640px){
   .nav-links a.hide-s{display:none}
   .section{padding:60px 0}
-  .hero{padding:66px 0 50px}
 }
 
 /* ---------- flame flicker（最後のローソクの灯） ---------- */
@@ -429,3 +432,229 @@ button.card:disabled{cursor:default}
 @media (prefers-reduced-motion:reduce){
   .flame{animation:none}
 }
+
+/* =====================================================================
+   v1.1  POLISH & MOTION
+   方針：動きは短く、操作を妨げず、意味のあるものだけ。
+   prefers-reduced-motion では全て停止する。
+   ===================================================================== */
+
+/* ---------- 01 ボタンプレス + 05 ホバー + 14 シマー ---------- */
+.btn{
+  position:relative;overflow:hidden;isolation:isolate;
+  transition:background var(--t-fast),border-color var(--t-fast),color var(--t-fast),
+             transform var(--t-fast) var(--ease-out),box-shadow .3s var(--ease-out);
+  will-change:transform;
+}
+.btn:not(.ghost):not(.hold)::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);
+  transform:translateX(-120%);
+}
+.btn:not(.ghost):not(.hold):hover::after{transform:translateX(120%);transition:transform .75s var(--ease-out)}
+.btn:not(.hold):hover{box-shadow:0 8px 28px -10px rgba(123,94,167,.75)}
+.btn.ghost:hover{box-shadow:none}
+.btn:not(.hold):active{transform:translateY(1px) scale(.97);transition-duration:.08s}
+.btn.hold{cursor:not-allowed}
+
+/* ---------- 50 コラプシングヘッダー + スクロール進捗 ---------- */
+.nav{transition:background .3s,border-color .3s}
+.nav-in{transition:height .3s var(--ease-out)}
+.nav.scrolled{background:rgba(20,18,22,.92);border-bottom-color:var(--line-2)}
+.nav.scrolled .nav-in{height:52px}
+.nav-links a{transition:color var(--t-fast),border-color var(--t-fast)}
+.scroll-progress{
+  position:absolute;left:0;bottom:-1px;height:1px;width:100%;
+  background:linear-gradient(90deg,var(--purple),var(--flame));
+  transform-origin:0 50%;transform:scaleX(0);
+}
+
+/* ---------- HERO（油絵調の背景 + 46 パララックス） ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  min-height:min(92vh,860px);display:flex;align-items:center;
+  padding:110px 0 120px;border-bottom:1px solid var(--line);
+}
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-bg-img{
+  position:absolute;inset:-6% 0 -6% 0;
+  background:url("img/hero-oil.svg") center/cover no-repeat;
+  transform:scale(1.06);opacity:0;
+  animation:heroBg 2.4s var(--ease-out) .1s forwards;
+  will-change:transform;
+}
+.hero-bg::after{ /* 文字の可読性を保つ左側のシェード */
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(20,18,22,.92) 0%,rgba(20,18,22,.6) 42%,rgba(20,18,22,0) 72%);
+}
+@keyframes heroBg{to{opacity:1;transform:scale(1)}}
+.hero-in{position:relative;z-index:1;width:100%}
+.hero .lead{max-width:30em;font-size:16px}
+.hero .hero-cta{justify-content:flex-start}
+/* 31 フェードイン + 61 スタガード（ヒーロー） */
+[data-hero]{opacity:0;transform:translateY(16px);animation:heroIn .9s var(--ease-out) forwards}
+[data-hero]:nth-child(1){animation-delay:.25s}
+[data-hero]:nth-child(2){animation-delay:.38s}
+[data-hero]:nth-child(3){animation-delay:.52s}
+[data-hero]:nth-child(4){animation-delay:.64s}
+[data-hero]:nth-child(5){animation-delay:.78s}
+@keyframes heroIn{to{opacity:1;transform:none}}
+.scroll-cue{
+  position:absolute;left:50%;bottom:28px;z-index:1;transform:translateX(-50%);
+  width:22px;height:36px;border:1px solid var(--line-2);border-radius:12px;
+  opacity:0;animation:heroIn .9s var(--ease-out) 1.3s forwards;
+}
+.scroll-cue span{
+  position:absolute;left:50%;top:7px;width:2px;height:7px;margin-left:-1px;
+  background:var(--flame);border-radius:2px;animation:cue 2.2s var(--ease-out) infinite 2s;
+}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}80%,100%{opacity:0;transform:translateY(12px)}}
+
+/* ---------- 17 カウントアップ（数字の帯） ---------- */
+.stats{border-bottom:1px solid var(--line);background:var(--ink-deep)}
+.stats-in{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:34px 10px;text-align:center;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat .num{
+  display:block;font-family:var(--serif-latin);font-weight:600;
+  font-size:clamp(34px,4.4vw,50px);line-height:1.1;color:var(--text);
+  font-variant-numeric:lining-nums tabular-nums;
+}
+.stat:first-child .num{color:var(--flame)}
+.stat .lbl{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.32em;color:var(--purple-bright);margin-top:10px}
+.stat .jp{display:block;font-size:12px;color:var(--faint);margin-top:2px}
+
+/* ---------- 47 スクロールリビール + 61 スタガード ---------- */
+.js .reveal{
+  opacity:0;transform:translateY(22px);filter:blur(3px);
+  transition:opacity var(--t-slow) var(--ease-out),transform var(--t-slow) var(--ease-out),filter var(--t-slow) var(--ease-out);
+  transition-delay:var(--d,0s);
+}
+.js .reveal.in{opacity:1;transform:none;filter:none}
+
+/* 区切りのローソク足が順に立ち上がる */
+.hr-candle span{display:inline-block;transform-origin:50% 100%}
+.js .hr-candle span{transform:scaleY(0);opacity:0;transition:transform .7s var(--ease-spring),opacity .4s}
+.js .hr-candle.in span{transform:none;opacity:1}
+.hr-candle .lit svg{filter:drop-shadow(0 0 6px rgba(155,127,212,.7))}
+
+/* ---------- 06 スケールアップ / 67 スポットライト（カード） ---------- */
+.pillar,.plan,.cur-group,.stage{transition:border-color .3s,background-color .3s,transform .45s var(--ease-out),box-shadow .45s var(--ease-out)}
+.spot{position:relative}
+.spot::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(155,127,212,.13),transparent 60%);
+}
+.spot:hover::before{opacity:1}
+.spot > *{position:relative}
+@media (hover:hover){
+  .plan:hover{transform:translateY(-4px);border-color:var(--line-2);box-shadow:0 24px 50px -30px rgba(0,0,0,.9)}
+  .plan.vip:hover{border-color:var(--purple-bright)}
+  .cur-group:hover{border-color:var(--line-2)}
+  .card:hover{transform:translateY(-2px)}
+}
+/* 65 グローエフェクト（VIPのみ、控えめ） */
+.plan.vip{box-shadow:0 0 0 1px rgba(123,94,167,.25),0 20px 60px -30px rgba(123,94,167,.55)}
+
+/* ---------- FINAL CTA 背景 ---------- */
+.final{position:relative;overflow:hidden}
+.final-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background:url("img/final-oil.svg") center 70%/cover no-repeat;opacity:.55;
+}
+.final-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 45%,rgba(20,18,22,.85),rgba(20,18,22,.35))}
+.final > .wrap{position:relative}
+
+/* ---------- 会員ページ ---------- */
+.card{transition:border-color .2s,transform .35s var(--ease-out),opacity .2s}
+.card:active{transform:scale(.985)}
+.cards .card.enter{animation:cardIn .55s var(--ease-out) both;animation-delay:var(--d,0s)}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card.draft.enter{animation-name:cardInDim}
+@keyframes cardInDim{from{opacity:0;transform:translateY(12px)}to{opacity:.55;transform:none}}
+.rail button{transition:color var(--t-fast),background-color .25s,border-color .25s}
+.search{transition:border-color .2s,box-shadow .25s}
+.search:focus{box-shadow:0 0 0 3px rgba(123,94,167,.18)}
+
+/* 37 モーダル / 36 サイドドロワー（リーダーの開閉） */
+.reader-back{display:block;opacity:0;visibility:hidden;transition:opacity .35s var(--ease-out),visibility 0s .35s}
+.reader-back.open{opacity:1;visibility:visible;transition:opacity .35s var(--ease-out)}
+.reader{transition:transform .5s var(--ease-out);box-shadow:-30px 0 80px -20px rgba(0,0,0,.7)}
+.reader.open .reader-body > *{animation:cardIn .6s var(--ease-out) both}
+.reader.open .reader-body > *:nth-child(2){animation-delay:.08s}
+.reader.open .reader-body > *:nth-child(3){animation-delay:.16s}
+.reader-close{transition:border-color .2s,color .2s,transform .3s var(--ease-out)}
+.reader-close:hover{transform:rotate(90deg)}
+
+/* 52 フォーカスアニメ（管理フォーム） */
+.f-row input,.f-row select,.f-row textarea{transition:border-color .2s,box-shadow .25s}
+.f-row input:focus,.f-row select:focus,.f-row textarea:focus{box-shadow:0 0 0 3px rgba(123,94,167,.18)}
+.seg button{transition:background-color .2s,color .2s}
+
+/* ---------- 21 トースト通知 ---------- */
+.toast-host{
+  position:fixed;left:50%;bottom:26px;z-index:100;transform:translateX(-50%);
+  display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;
+}
+.toast{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(33,30,38,.96);border:1px solid var(--line-2);border-left:2px solid var(--purple);
+  color:var(--text);font-size:13px;letter-spacing:.04em;padding:11px 18px;border-radius:3px;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.9);backdrop-filter:blur(8px);
+  animation:toastIn .45s var(--ease-spring) both;
+}
+.toast.out{animation:toastOut .3s var(--ease-out) both}
+.toast svg{color:var(--purple-bright);flex:none}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(8px)}}
+
+/* 28 コピーアニメ */
+.btn .ico-check{display:none}
+.btn.copied-state .ico-check{display:inline-block;animation:pop .4s var(--ease-spring)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- responsive (v1.1) ---------- */
+@media (max-width:960px){
+  .stats-in{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:640px){
+  .hero{min-height:auto;padding:84px 0 96px}
+  .hero-bg-img{background-position:72% center}
+  .hero-bg::after{background:linear-gradient(180deg,rgba(20,18,22,.55) 0%,rgba(20,18,22,.88) 70%)}
+  .h-latin{font-size:17px}
+  .stat{padding:24px 6px}
+}
+
+/* ---------- reduced motion：全て止める ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .js .reveal,[data-hero],.hero-bg-img{opacity:1!important;transform:none!important;filter:none!important}
+  .js .hr-candle span{transform:none;opacity:1}
+}
+/* 25 シェイク（入力ミス） */
+.shake{animation:shake .42s var(--ease-out);border-color:#B86A6A!important}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+
+/* ---------- v1.1 fixes ---------- */
+.formula .mono{font-family:var(--serif-latin);font-style:italic}
+.pillars,.stages{background:transparent;gap:0}
+.pillar,.stage{border-left:1px solid var(--line)}
+.pillar:first-child,.stage:first-child{border-left:0}
+@media (max-width:960px){
+  .pillar,.stage{border-left:0;border-top:1px solid var(--line)}
+  .pillar:first-child,.stage:first-child{border-top:0}
+}
+@media (max-width:640px){
+  .nav-in{gap:12px;padding:0 18px}
+  .brand{font-size:15px;letter-spacing:.16em}
+  .nav-links{gap:14px}
+  .nav-links a{white-space:nowrap;font-size:12px}
+  .nav-links .btn.small{padding:8px 12px;font-size:11px;letter-spacing:.06em}
+  .hero-bg::after{background:linear-gradient(180deg,rgba(20,18,22,.35) 0%,rgba(20,18,22,.8) 60%,rgba(20,18,22,.92) 100%)}
+}
+.pillar .glyph{display:flex;align-items:flex-end;gap:7px;min-height:36px}
+.pillar .glyph .lit{margin-left:0!important}
+.section.wrap{padding-left:24px;padding-right:24px}
+@media (max-width:640px){.section.wrap{padding-left:20px;padding-right:20px}}

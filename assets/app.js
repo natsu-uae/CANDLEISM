@@ -139,6 +139,124 @@
   }
 
   /* =====================================================================
+     MOTION（v1.1）短く・意味のある動きだけ。reduced-motion では止める。
+     ===================================================================== */
+  var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ICON_CHECK = '<svg class="ico-check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  /* 21 トースト通知 */
+  function toast(msg){
+    var host = $(".toast-host");
+    if(!host){
+      host=document.createElement("div");
+      host.className="toast-host"; host.setAttribute("role","status"); host.setAttribute("aria-live","polite");
+      document.body.appendChild(host);
+    }
+    var t=document.createElement("div");
+    t.className="toast";
+    t.innerHTML='<svg viewBox="0 0 12 28" width="9" height="20" aria-hidden="true"><line x1="6" y1="1" x2="6" y2="27" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="7" width="7" height="14" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span></span>';
+    t.querySelector("span").textContent=msg;
+    host.appendChild(t);
+    setTimeout(function(){
+      t.classList.add("out");
+      setTimeout(function(){ t.remove(); }, 320);
+    }, 2600);
+  }
+
+  /* 50 コラプシングヘッダー + 進捗バー + 46 パララックス */
+  function initScroll(){
+    var nav=$("#nav"), bar=$("#scrollProgress"), bg=$(".hero-bg-img"), hero=$(".hero");
+    var ticking=false;
+    function update(){
+      ticking=false;
+      var y=window.pageYOffset||document.documentElement.scrollTop;
+      if(nav) nav.classList.toggle("scrolled", y>12);
+      if(bar){
+        var max=document.documentElement.scrollHeight-window.innerHeight;
+        bar.style.transform="scaleX("+(max>0?Math.min(1,y/max):0)+")";
+      }
+      if(bg && hero && !REDUCED && y<hero.offsetHeight){
+        bg.style.translate="0 "+(y*0.22).toFixed(1)+"px";
+      }
+    }
+    window.addEventListener("scroll", function(){
+      if(!ticking){ ticking=true; requestAnimationFrame(update); }
+    }, {passive:true});
+    update();
+  }
+
+  /* 17 カウントアップ */
+  function countUp(el){
+    var to=parseInt(el.getAttribute("data-count"),10)||0;
+    if(REDUCED || to===0){ el.textContent=to; return; }
+    var dur=1400, t0=null;
+    function step(ts){
+      if(!t0) t0=ts;
+      var p=Math.min(1,(ts-t0)/dur);
+      var e=1-Math.pow(1-p,4);
+      el.textContent=Math.round(to*e);
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* 47 スクロールリビール + 61 スタガード */
+  function initReveal(){
+    var els=$$(".reveal, .hr-candle");
+    els.forEach(function(el){
+      var sib=Array.prototype.filter.call(el.parentNode.children, function(c){ return c.classList.contains("reveal"); });
+      var i=sib.indexOf(el);
+      if(i>0) el.style.setProperty("--d",(Math.min(i,6)*0.09)+"s");
+    });
+    $$(".hr-candle").forEach(function(row){
+      $$("span",row).forEach(function(sp,i){ sp.style.transitionDelay=(i*0.06)+"s"; });
+    });
+    if(!("IntersectionObserver" in window) || REDUCED){
+      els.forEach(function(el){ el.classList.add("in"); });
+      $$("[data-count]").forEach(countUp);
+      return;
+    }
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        en.target.classList.add("in");
+        $$("[data-count]", en.target).forEach(countUp);
+        io.unobserve(en.target);
+      });
+    },{rootMargin:"0px 0px -8% 0px",threshold:0.12});
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  /* 67 スポットライト（カーソルに光が追従） */
+  function initSpot(){
+    if(REDUCED || !window.matchMedia("(hover:hover)").matches) return;
+    $$(".spot").forEach(function(el){
+      el.addEventListener("pointermove", function(e){
+        var r=el.getBoundingClientRect();
+        el.style.setProperty("--mx",(e.clientX-r.left)+"px");
+        el.style.setProperty("--my",(e.clientY-r.top)+"px");
+      });
+    });
+  }
+
+  /* 準備中ボタンは押したら理由をトーストで返す */
+  function initHold(){
+    document.addEventListener("click", function(e){
+      var el=e.target.closest && e.target.closest(".btn.hold");
+      if(!el) return;
+      e.preventDefault();
+      if(el.hasAttribute("data-pay")) toast("決済リンクは準備中です。");
+      else if(el.hasAttribute("data-line")) toast("LINE登録は準備中です。");
+      else toast("準備中です。");
+    });
+  }
+
+  function initMotion(){
+    initScroll();
+    initHold();
+  }
+
+  /* =====================================================================
      LANDING PAGE
      ===================================================================== */
   function initLanding(){
@@ -198,8 +316,17 @@
         html+="</div>";
       });
       grid.innerHTML=html;
+      $$(".cur-group",grid).forEach(function(g){ g.classList.add("reveal","spot"); });
     }
+    /* 数字の帯 */
+    var nc=$("[data-count-cats]"); if(nc) nc.setAttribute("data-count", D.CATS.length);
+    var ni=$("[data-count-items]"); if(ni) ni.setAttribute("data-count", D.ITEMS.length);
+    $$("[data-count]").forEach(function(el){
+      el.textContent = REDUCED ? el.getAttribute("data-count") : "0";
+    });
     wireLinks();
+    initReveal();
+    initSpot();
   }
 
   /* =====================================================================
@@ -270,7 +397,7 @@
       return;
     }
     cards.innerHTML = "";
-    list.forEach(function(it){
+    list.forEach(function(it,idx){
       var pub = it.status==="published";
       var b=document.createElement("button");
       b.className = "card "+(pub?"pub":"draft");
@@ -282,6 +409,7 @@
         +"<h3>"+esc(it.title)+"</h3>"
         +'<span class="meta">'+(it.date?esc(it.date):"—")+"</span>";
       b.addEventListener("click", function(){ openReader(it); });
+      if(!REDUCED){ b.classList.add("enter"); b.style.setProperty("--d",(Math.min(idx,12)*0.035)+"s"); }
       cards.appendChild(b);
     });
   }
@@ -373,7 +501,11 @@
   function generate(){
     var cat=$("#aCat").value;
     var title=$("#aTitle").value.trim();
-    if(!title){ $("#aOut").textContent="タイトルを入れてください。"; return; }
+    if(!title){
+      $("#aOut").textContent="タイトルを入れてください。";
+      var ti=$("#aTitle"); ti.classList.remove("shake"); void ti.offsetWidth; ti.classList.add("shake"); ti.focus();
+      return;
+    }
     var id = cat.slice(0,2)+"-"+Date.now().toString(36);
     var yt = AD.type==="video" ? $("#aYt").value.trim() : "";
     var body = AD.type==="text" ? $("#aBody").value : "";
@@ -386,11 +518,18 @@
       +'    date:'+JSON.stringify(date)+' },';
     $("#aOut").textContent = snippet;
     $("#aCopied").textContent="";
+    toast("コードを生成しました。");
   }
   function copyOut(){
     var t=$("#aOut").textContent;
     if(!t || t.indexOf("{")<0) return;
-    function done(){ $("#aCopied").textContent="COPIED"; }
+    function done(){
+      var btn=$("#aCopy");
+      if(!btn.querySelector(".ico-check")) btn.insertAdjacentHTML("afterbegin", ICON_CHECK);
+      btn.classList.add("copied-state");
+      setTimeout(function(){ btn.classList.remove("copied-state"); }, 1800);
+      toast("コードをコピーしました。content.js に貼り付けてください。");
+    }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(t).then(done, fallback);
     }else{ fallback(); }
@@ -405,6 +544,7 @@
   /* ---------- boot ---------- */
   document.addEventListener("DOMContentLoaded", function(){
     var page = document.body.getAttribute("data-page");
+    initMotion();
     if(page==="landing") initLanding();
     if(page==="member")  initMember();
     if(page==="admin")   initAdmin();
