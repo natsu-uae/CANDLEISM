@@ -14,87 +14,103 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Kalam:wght@300;400;700&family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <script>document.documentElement.className+=" js"</script>
-<meta name="theme-color" content="#1A1A1A">
+<meta name="theme-color" content="#211E25">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 </head>
-<body data-page="landing" class="field">
+<body data-page="landing" class="world">
+
+<!-- チョークの質感フィルタ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="chalk" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="9" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.2 1.25" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+</svg>
 
 <nav class="nav" id="nav">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="nav-in">
-    <a class="brand" href="index.html">CANDLEISM<span class="dot">.</span></a>
+    <a class="brand chalk" href="index.html">CANDLEISM</a>
     <div class="nav-links">
+      <a href="#doctrine" class="hide-s">ドクトリン</a>
       <a href="#program" class="hide-s">プログラム</a>
       <a href="#pricing" class="hide-s">料金</a>
       <a href="member.html">会員ページ</a>
-      <a class="btn small" data-line data-hold-label="LINE準備中" href="#">LINE登録</a>
+      <a class="btn copper small" data-line data-hold-label="LINE準備中" href="#">LINE登録</a>
     </div>
   </div>
 </nav>
 
 <!-- ヒーロー -->
 <header class="hero">
-  <div class="hero-bg" aria-hidden="true"><div class="hero-bg-img"></div></div>
   <div class="wrap hero-in">
-    <p class="eyebrow" data-hero>CANDLESTICK DOCTRINE</p>
-    <h1 class="h-display" data-hero>ローソク足で、<br>全てを手に入れる。</h1>
-    <p class="h-latin" data-hero>— The Magic of Compounding —</p>
-    <p class="lead" data-hero>僕はインジケーターを使いません。ローソク足だけで、市場の圧力を読みます。期待値をコントロールすれば、資金は複利で増えます。</p>
+    <h1 class="h-chalk chalk" data-hero>ローソク足で<br class="sp">全てを手に入れる。</h1>
+    <p class="ornament chalk" data-hero><span>The Magic of Compounding</span></p>
+    <div class="hrg-hero chalk" data-hero>
+      <span class="hrg-line"><svg class="heart-ico" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33C9 25 3 19 3 11.5 3 6.5 7 3 11.5 3c3.6 0 6.6 2.1 8.5 5.2C21.9 5.1 24.9 3 28.5 3 33 3 37 6.5 37 11.5 37 19 31 25 20 33z" fill="currentColor"/></svg><span>&gt;r&gt;g</span></span>
+      <span class="lhm">LOVE × HEALTH × MONEY</span>
+    </div>
+    <p class="lead hero-lead" data-hero>僕はインジケーターを使いません。ローソク足だけで、市場の圧力を読みます。<br class="pc">期待値をコントロールすれば、資金は複利で増えます。</p>
     <div class="hero-cta" data-hero>
-      <a class="btn" data-line href="#">LINE登録</a>
-      <a class="btn ghost" href="#program">プログラムを見る</a>
+      <a class="btn copper" data-line href="#">LINE登録</a>
+      <a class="btn chalk-line" href="#program">プログラムを見る</a>
     </div>
   </div>
+  <div class="hero-bg" aria-hidden="true"><div class="hero-bg-img"></div></div>
   <a class="scroll-cue" href="#stats" aria-label="下へスクロール"><span></span></a>
 </header>
 
 <!-- 数字 -->
 <section class="stats" id="stats">
   <div class="wrap stats-in">
-    <div class="stat reveal"><span class="num" data-count="0">0</span><span class="lbl">INDICATORS</span><span class="jp">インジケーター</span></div>
-    <div class="stat reveal"><span class="num" data-count-cats>14</span><span class="lbl">CATEGORIES</span><span class="jp">カテゴリ</span></div>
-    <div class="stat reveal"><span class="num" data-count-items>0</span><span class="lbl">LECTURES</span><span class="jp">収録コンテンツ</span></div>
-    <div class="stat reveal"><span class="num" data-count="4">4</span><span class="lbl">STAGES</span><span class="jp">ステージ</span></div>
+    <div class="stat reveal"><span class="num chalk" data-count="0">0</span><span class="lbl">INDICATORS</span><span class="jp">インジケーター</span></div>
+    <div class="stat reveal"><span class="num chalk" data-count-cats>14</span><span class="lbl">CATEGORIES</span><span class="jp">カテゴリ</span></div>
+    <div class="stat reveal"><span class="num chalk" data-count-items>0</span><span class="lbl">LECTURES</span><span class="jp">収録コンテンツ</span></div>
+    <div class="stat reveal"><span class="num chalk" data-count="4">4</span><span class="lbl">STAGES</span><span class="jp">ステージ</span></div>
   </div>
 </section>
 
-<!-- 複利の式 -->
-<section class="formula-band">
+<!-- マニフェスト（石板） -->
+<section class="manifesto">
   <div class="wrap">
-    <p class="formula reveal">A = P(1 + <span class="mono">r/n</span>)<sup>nt</sup></p>
-    <p class="formula-caption reveal">LOVE × HEALTH × MONEY</p>
-    <p class="hrg reveal"><span class="heart">&#9825;</span> &gt; <b>r</b> &gt; g</p>
-    <p class="formula-note reveal">市場は努力に報酬を払いません。構造的優位性に払います。</p>
+    <figure class="slate reveal">
+      <img src="assets/img/slate-manifesto.jpg" width="1536" height="1024" loading="lazy"
+        alt="石板に描かれたCANDLEISMの式。A=P(1+r/n)^nt、The Magic of Compounding、♥>r>g、Love×Health×Money、Motivation×Judgement×Efficiency、Project r">
+    </figure>
+    <p class="manifesto-note chalk reveal">市場は努力に報酬を払いません。<br class="sp">構造的優位性に払います。</p>
   </div>
 </section>
 
 <!-- 三本柱 -->
 <section class="section wrap" id="doctrine">
-  <p class="eyebrow reveal">THREE PILLARS</p>
-  <h2 class="h-section reveal">ドクトリンの三本柱</h2>
-  <p class="lead reveal" style="margin-bottom:38px">CANDLEISMは手法ではありません。構造的なドクトリンです。</p>
+  <p class="eyebrow reveal">Three Pillars</p>
+  <h2 class="h-section chalk reveal">ドクトリンの三本柱</h2>
+  <p class="lead reveal">CANDLEISMは手法ではありません。構造的なドクトリンです。</p>
   <div class="pillars">
-    <div class="pillar reveal spot">
-      <div class="glyph" data-glyph="single"></div>
-      <span class="en">MOTIVATION</span>
-      <h3>実行率</h3>
+    <article class="pillar reveal spot">
+      <div class="pillar-img"><img src="assets/img/p-motivation.jpg" alt="" loading="lazy"></div>
+      <span class="en">Motivation</span>
+      <h3 class="chalk">実行率</h3>
       <p>理性で決めたことを、実行できる確率です。感情ではなく、環境設計で作ります。睡眠・健康・ノイズ除去が土台です。</p>
-    </div>
-    <div class="pillar reveal spot">
-      <div class="glyph" data-glyph="pair"></div>
-      <span class="en">JUDGEMENT</span>
-      <h3>判断力</h3>
+    </article>
+    <article class="pillar reveal spot">
+      <div class="pillar-img"><img src="assets/img/p-judgement.jpg" alt="" loading="lazy"></div>
+      <span class="en">Judgement</span>
+      <h3 class="chalk">判断力</h3>
       <p>構造的に優位な選択肢を、選ぶ能力です。ローソク足の構造読解で鍛えます。判断力のないやる気は、ギャンブルです。</p>
-    </div>
-    <div class="pillar reveal spot">
-      <div class="glyph" data-glyph="row"></div>
-      <span class="en">EFFICIENCY</span>
-      <h3>効率性</h3>
+    </article>
+    <article class="pillar reveal spot">
+      <div class="pillar-img"><img src="assets/img/p-efficiency.jpg" alt="" loading="lazy"></div>
+      <span class="en">Efficiency</span>
+      <h3 class="chalk">効率性</h3>
       <p>認知的なムダを、最小化します。ノイズが減れば、明晰さが増します。明晰さが、資金の生存率を高めます。</p>
-    </div>
+    </article>
   </div>
 </section>
 
@@ -102,107 +118,109 @@
 
 <!-- カリキュラム -->
 <section class="section wrap" id="program">
-  <p class="eyebrow reveal">CURRICULUM</p>
-  <h2 class="h-section reveal">プログラムの全体像</h2>
+  <p class="eyebrow reveal">Curriculum</p>
+  <h2 class="h-section chalk reveal">プログラムの全体像</h2>
   <p class="lead reveal">14のカテゴリで構成しています。講義は順番に解放されます。</p>
   <div class="cur-grid" id="curGrid"></div>
   <div style="margin-top:30px">
-    <a class="btn ghost" href="member.html">会員ページで中身を見る</a>
+    <a class="btn chalk-line" href="member.html">会員ページで中身を見る</a>
   </div>
 </section>
 
 <!-- 4ステージ -->
-<section class="section wrap">
-  <p class="eyebrow reveal">FOUR STAGES</p>
-  <h2 class="h-section reveal">4つのステージ</h2>
-  <div class="stages">
-    <div class="stage reveal">
-      <span class="no">I</span>
-      <h4>STRUCTURAL PURGE</h4>
-      <p>インジケーターを外します。RR遵守に合意します。ここが入口です。</p>
-    </div>
-    <div class="stage reveal">
-      <span class="no">II</span>
-      <h4>STRUCTURAL DOCTRINE</h4>
-      <p>ローソク足の構造を理解します。テンプレートも、暗記もありません。</p>
-    </div>
-    <div class="stage reveal">
-      <span class="no">III</span>
-      <h4>STRUCTURAL AUDIT</h4>
-      <p>トレードログを提出します。構造の漏れを、特定します。</p>
-    </div>
-    <div class="stage reveal">
-      <span class="no">IV</span>
-      <h4>IDENTITY LOCK</h4>
-      <p>独立した構造的推論を、証明します。シグナルには戻りません。</p>
+<section class="section stages-sec">
+  <div class="wrap">
+    <p class="eyebrow reveal">Four Stages</p>
+    <h2 class="h-section chalk reveal">4つのステージ</h2>
+    <div class="stages">
+      <div class="stage reveal">
+        <span class="no chalk">I</span>
+        <h4>STRUCTURAL PURGE</h4>
+        <p>インジケーターを外します。RR遵守に合意します。ここが入口です。</p>
+      </div>
+      <div class="stage reveal">
+        <span class="no chalk">II</span>
+        <h4>STRUCTURAL DOCTRINE</h4>
+        <p>ローソク足の構造を理解します。テンプレートも、暗記もありません。</p>
+      </div>
+      <div class="stage reveal">
+        <span class="no chalk">III</span>
+        <h4>STRUCTURAL AUDIT</h4>
+        <p>トレードログを提出します。構造の漏れを、特定します。</p>
+      </div>
+      <div class="stage reveal">
+        <span class="no chalk">IV</span>
+        <h4>IDENTITY LOCK</h4>
+        <p>独立した構造的推論を、証明します。シグナルには戻りません。</p>
+      </div>
     </div>
   </div>
 </section>
 
-<div class="hr-candle" aria-hidden="true"></div>
-
 <!-- 料金 -->
-<section class="section wrap" id="pricing">
-  <p class="eyebrow reveal">PRICING</p>
-  <h2 class="h-section reveal">料金</h2>
-  <div class="plans">
-    <div class="plan reveal spot">
-      <span class="tag">MONTHLY</span>
-      <h3>月額会員</h3>
-      <div class="price">&yen;30,000<span class="per"> /月</span></div>
-      <ul>
-        <li>全講義ライブラリへのアクセス</li>
-        <li>順番解放型カリキュラム</li>
-        <li>買い切りへの切り替えに対応</li>
-      </ul>
-      <p class="note">月額は入口です。長く続けるなら、買い切りが合理的です。</p>
-      <a class="btn" data-pay="monthly" href="#">参加する</a>
+<section class="section pricing-sec" id="pricing">
+  <div class="pricing-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow reveal">Pricing</p>
+    <h2 class="h-section chalk reveal">料金</h2>
+    <div class="plans">
+      <div class="plan reveal spot">
+        <span class="tag">Monthly</span>
+        <h3 class="chalk">月額会員</h3>
+        <div class="price chalk">&yen;30,000<span class="per"> /月</span></div>
+        <ul>
+          <li>全講義ライブラリへのアクセス</li>
+          <li>順番解放型カリキュラム</li>
+          <li>買い切りへの切り替えに対応</li>
+        </ul>
+        <p class="note">月額は入口です。長く続けるなら、買い切りが合理的です。</p>
+        <a class="btn copper" data-pay="monthly" href="#">参加する</a>
+      </div>
+      <div class="plan reveal spot">
+        <span class="tag">Standard</span>
+        <h3 class="chalk">通常会員</h3>
+        <div class="price chalk">&yen;200,000<span class="per"> 買い切り</span></div>
+        <ul>
+          <li class="filled">Stage 1–4 の動画コンテンツ一式</li>
+          <li class="filled">全講義ライブラリの永続アクセス</li>
+          <li>順番解放型カリキュラム</li>
+        </ul>
+        <p class="note">&nbsp;</p>
+        <a class="btn copper" data-pay="standard" href="#">参加する</a>
+      </div>
+      <div class="plan vip reveal spot">
+        <span class="tag">VIP</span>
+        <h3 class="chalk">VIP会員</h3>
+        <div class="price chalk">&yen;300,000<span class="per"> 買い切り</span></div>
+        <ul>
+          <li class="filled">通常会員の全内容</li>
+          <li class="filled">夏希の裁量継承講義</li>
+          <li class="filled">定期配信（相場分析・トレード動画）</li>
+        </ul>
+        <p class="note">裁量を継続的に受け取る枠です。</p>
+        <a class="btn copper" data-pay="vip" href="#">参加する</a>
+      </div>
     </div>
-    <div class="plan reveal spot">
-      <span class="tag">STANDARD</span>
-      <h3>通常会員</h3>
-      <div class="price">&yen;200,000<span class="per"> 買い切り</span></div>
-      <ul>
-        <li class="filled">Stage 1–4 の動画コンテンツ一式</li>
-        <li class="filled">全講義ライブラリの永続アクセス</li>
-        <li>順番解放型カリキュラム</li>
-      </ul>
-      <p class="note">&nbsp;</p>
-      <a class="btn" data-pay="standard" href="#">参加する</a>
-    </div>
-    <div class="plan vip reveal spot">
-      <span class="tag">VIP</span>
-      <h3>VIP会員</h3>
-      <div class="price">&yen;300,000<span class="per"> 買い切り</span></div>
-      <ul>
-        <li class="filled">通常会員の全内容</li>
-        <li class="filled">夏希の裁量継承講義</li>
-        <li class="filled">定期配信（相場分析・トレード動画）</li>
-      </ul>
-      <p class="note">裁量を継続的に受け取る枠です。</p>
-      <a class="btn" data-pay="vip" href="#">参加する</a>
-    </div>
+    <p class="price-doctrine chalk reveal">価格は固定です。値引きも、セールもありません。</p>
   </div>
-  <p class="price-doctrine reveal">価格は固定です。値引きも、セールもありません。</p>
 </section>
 
 <!-- 最終CTA -->
 <section class="final">
   <div class="final-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="eyebrow reveal">JOIN</p>
-    <h2 class="h-display reveal" style="font-size:clamp(26px,4vw,40px)">ローソク足で、未来を変える。</h2>
+    <h2 class="h-chalk chalk reveal" style="font-size:clamp(28px,4.4vw,46px)">ローソク足で<span class="accent">未来</span>を変える。</h2>
     <p class="lead reveal" style="margin:16px auto 0">準備ができたら、来てください。</p>
-    <div class="hero-cta">
-      <a class="btn" data-line href="#">LINE登録</a>
+    <div class="hero-cta reveal">
+      <a class="btn copper" data-line href="#">LINE登録</a>
     </div>
   </div>
 </section>
 
 <footer class="footer">
   <div class="footer-in">
-    <span class="brand">CANDLEISM<span class="dot">.</span></span>
-    <p class="hrg"><span class="heart">&#9825;</span> &gt; <b>r</b> &gt; g</p>
+    <span class="brand chalk">CANDLEISM</span>
+    <p class="hrg chalk"><span class="heart">&#9829;</span> &gt;r&gt; g</p>
     <div class="footer-links" id="footLinks"></div>
     <p class="copyright">&copy; CANDLEISM — CANDLESTICK DOCTRINE</p>
   </div>
