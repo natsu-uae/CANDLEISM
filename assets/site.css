@@ -944,3 +944,7 @@ body{background:var(--ink);color:var(--text)}
             mask-image:radial-gradient(50% 50% at 50% 50%,#000 58%,transparent 100%)}
 }
 .hero-lead{max-width:42em}
+
+/* v2.3 夏希のメッセージも手書き（Klee One）でそろえる */
+.hero-lead,.final .lead{font-family:var(--hand-jp);font-weight:600;color:#E3DACA;font-size:18px;line-height:1.95;letter-spacing:.05em}
+@media (max-width:640px){.hero-lead,.final .lead{font-size:16px}}
