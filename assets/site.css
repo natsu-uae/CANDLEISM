@@ -948,3 +948,54 @@ body{background:var(--ink);color:var(--text)}
 /* v2.3 夏希のメッセージも手書き（Klee One）でそろえる */
 .hero-lead,.final .lead{font-family:var(--hand-jp);font-weight:600;color:#E3DACA;font-size:18px;line-height:1.95;letter-spacing:.05em}
 @media (max-width:640px){.hero-lead,.final .lead{font-size:16px}}
+
+/* =====================================================================
+   v3  STORY — 痛み → 学んだ先 → 仕組み の順（機能より、できることを先に）
+   ===================================================================== */
+.answer{font-family:var(--hand-jp);font-weight:700;font-size:clamp(28px,4.2vw,46px);color:var(--gold);margin:6px 0 0;letter-spacing:.08em}
+.ornament span{white-space:nowrap}
+@media (max-width:640px){.ornament span{white-space:normal;text-align:center}.ornament::before,.ornament::after{display:none}}
+
+#pain,#after,#peek,#fit,.how-head{padding-top:80px;padding-bottom:20px}
+.scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.scene{border:1px solid var(--line);border-radius:6px;background:rgba(26,23,31,.72);padding:30px 26px;text-align:center}
+.scene .sn{display:block;font-family:var(--hand);font-weight:700;font-size:64px;line-height:1;color:var(--lav);margin-bottom:14px}
+.scene p{font-family:var(--hand-jp);font-weight:600;color:var(--chalk);font-size:17px;line-height:1.9;margin:0}
+.scene-note{text-align:center;color:var(--dim);margin:34px auto 0;max-width:36em}
+
+.day{list-style:none;margin:34px 0 0;padding:0;max-width:720px;border-left:1px dashed rgba(237,228,204,.28)}
+.day li{position:relative;padding:4px 0 26px 34px}
+.day li::before{content:"";position:absolute;left:-6px;top:12px;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px rgba(216,184,119,.6)}
+.day .t{font-family:var(--hand);font-size:15px;letter-spacing:.14em;color:var(--lav)}
+.day p{margin:2px 0 0;font-family:var(--hand-jp);font-weight:600;font-size:clamp(17px,2.2vw,21px);color:var(--chalk);line-height:1.8}
+
+.ba-sec{padding:70px 0;background:linear-gradient(180deg,transparent,rgba(20,18,23,.6) 30%,rgba(20,18,23,.6) 70%,transparent)}
+.ba{margin-top:30px;display:flex;flex-direction:column;gap:12px}
+.ba-row{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;gap:8px;border:1px solid var(--line);border-radius:6px;background:rgba(26,23,31,.7);padding:20px 26px}
+.ba .b{color:var(--faint);text-decoration:line-through;text-decoration-color:rgba(125,118,108,.6)}
+.ba .arrow{text-align:center;color:var(--gold);font-size:24px}
+.ba .a{font-family:var(--hand-jp);font-weight:700;font-size:clamp(17px,2.2vw,22px);color:var(--chalk)}
+
+.peek{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.peek-card{display:block;border:1px solid var(--line);border-radius:6px;background:rgba(26,23,31,.78);padding:26px;transition:border-color .3s,transform .45s var(--ease-out)}
+.peek-card:hover{border-color:rgba(216,184,119,.5);transform:translateY(-3px)}
+.pc-cat{font-family:var(--hand);font-size:14px;letter-spacing:.12em;color:var(--lav)}
+.peek-card h3{font-family:var(--hand-jp);font-size:21px;color:var(--chalk);margin:6px 0 12px}
+.peek-card p{margin:0;color:var(--dim);font-size:14px;line-height:1.9}
+.peek-card b{color:var(--gold);font-weight:700}
+
+.closing{text-align:center;font-family:var(--hand-jp);font-weight:700;font-size:clamp(22px,3.2vw,34px);color:var(--chalk);margin:26px 0 0;letter-spacing:.08em}
+.how-head{text-align:left}
+
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.fit-col{border:1px solid var(--line);border-radius:6px;background:rgba(26,23,31,.75);padding:28px}
+.fit-col h3{font-family:var(--hand-jp);font-size:20px;color:var(--gold);margin:0 0 14px}
+.fit-col.no h3{color:var(--faint)}
+.fit-col ul{list-style:none;margin:0;padding:0}
+.fit-col li{padding:9px 0 9px 22px;border-top:1px solid var(--line);color:var(--dim);font-size:14.5px;position:relative}
+.fit-col li::before{content:"";position:absolute;left:2px;top:17px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.fit-col.no li::before{background:transparent;border:1px solid var(--faint)}
+@media (max-width:960px){.scenes,.peek,.fit{grid-template-columns:1fr}.ba-row{grid-template-columns:1fr;text-align:center;gap:2px}}
+@media (max-width:640px){#pain,#after,#peek,#fit,.how-head{padding-top:56px}}
+.ba .b{color:#9A9286;text-decoration-color:rgba(154,146,134,.7)}
+@media (max-width:640px){.h-section{font-size:clamp(20px,5.6vw,26px);letter-spacing:.04em}.scene{padding:22px}.scene .sn{font-size:48px}}
